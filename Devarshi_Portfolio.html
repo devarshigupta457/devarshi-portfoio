@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devarshi Gupta | Senior Java & Fintech Engineer</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #070b14;
+            --bg-card: rgba(19, 27, 46, 0.75);
+            --bg-card-hover: rgba(28, 39, 66, 0.9);
+            --accent-blue: #38bdf8;
+            --accent-purple: #818cf8;
+            --accent-emerald: #34d399;
+            --accent-warning: #f59e0b;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --border-glow: rgba(56, 189, 248, 0.25);
+            --gradient-accent: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            --gradient-card: linear-gradient(135deg, rgba(56,189,248,0.05) 0%, rgba(129,140,248,0.05) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Interactive Cursor Follower */
+        .cursor-glow {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(0,0,0,0) 70%);
+            position: fixed;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-purple); border-radius: 4px; }
+
+        /* Floating Nav Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(7, 11, 20, 0.85);
+            backdrop-filter: blur(16px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Fira Code', monospace;
+            font-weight: 600;
+            color: var(--accent-blue);
+            font-size: 1.25rem;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--accent-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section with Particle Canvas */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 7rem 2rem 3rem;
+            overflow: hidden;
+        }
+
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-blue);
+            border: 1px solid var(--border-glow);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            animation: pulseGlow 2.5s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(56, 189, 248, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            line-height: 1.15;
+        }
+
+        .hero p {
+            color: var(--text-sub);
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-accent);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.3);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(56, 189, 248, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            border: 1px solid var(--border-glow);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-4px);
+            border-color: var(--accent-blue);
+        }
+
+        /* Container Layout */
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 70%;
+            height: 4px;
+            background: var(--gradient-accent);
+            border-radius: 4px;
+        }
+
+        /* Counter Metrics Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .stat-card {
+            background: var(--gradient-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 1.8rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.15);
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.3rem;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .stat-label {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Projects Section Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 2.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 15px 35px rgba(56, 189, 248, 0.18);
+        }
+
+        .badge-group {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+        }
+
+        .project-badge {
+            background: rgba(129, 140, 248, 0.15);
+            color: var(--accent-purple);
+            font-size: 0.75rem;
+            font-family: 'Fira Code', monospace;
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            border: 1px solid rgba(129, 140, 248, 0.3);
+        }
+
+        .status-badge {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-warning);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .project-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--text-main);
+        }
+
+        .project-desc {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-features li {
+            position: relative;
+            padding-left: 1.3rem;
+            color: var(--text-sub);
+            font-size: 0.88rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-features li::before {
+            content: '⚡';
+            position: absolute;
+            left: 0;
+            font-size: 0.75rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-blue);
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Skills Progress Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 1.6rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-5px);
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-accent);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.1, 0.5, 0.1, 1);
+        }
+
+        /* Experience & Education Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.38rem;
+            top: 0.2rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            box-shadow: 0 0 12px var(--accent-blue);
+        }
+
+        .timeline-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent-blue);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 0.8rem;
+        }
+
+        .item-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .item-subtitle {
+            color: var(--accent-emerald);
+            font-weight: 600;
+        }
+
+        .item-date {
+            color: var(--text-sub);
+            font-size: 0.85rem;
+            font-family: 'Fira Code', monospace;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .bullets {
+            list-style: none;
+        }
+
+        .bullets li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-sub);
+            font-size: 0.95rem;
+        }
+
+        .bullets li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+        }
+
+        /* Achievements Highlights Grid */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .award-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 1.8rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .award-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-purple);
+        }
+
+        .award-icon {
+            font-size: 2.2rem;
+            color: var(--accent-warning);
+            margin-bottom: 1rem;
+        }
+
+        /* Scroll Reveal Effect */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .socials a {
+            color: var(--text-sub);
+            font-size: 1.3rem;
+            transition: color 0.3s ease;
+        }
+
+        .socials a:hover {
+            color: var(--accent-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dynamic Cursor Glow -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">Devarshi Gupta</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#training">Training</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <canvas id="particle-canvas"></canvas>
+        <div class="hero-content">
+            <div class="badge"><i class="fa-solid fa-bolt"></i> Open to Senior Engineering Roles</div>
+            <h1>Devarshi Gupta</h1>
+            <p>Senior Java & Microservices Engineer with 4+ years specializing in High-Throughput Fintech Systems, Spring Boot, Kafka, and Tier-1 Banking Solutions.</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-laptop-code"></i> View Projects</a>
+                <a href="#contact" class="btn btn-secondary"><i class="fa-solid fa-envelope"></i> Get In Touch</a>
+                <a href="https://drive.google.com/file/d/1WQmecVrT93TXqUM0T7yS2UIq8RjsiS8R/view?usp=drive_link" target="_blank" class="btn btn-primary"><i class="fa-solid fa-file-arrow-down"></i> Download Resume (PDF)
+</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        
+        <!-- Animated Key Impact Stats -->
+        <div class="stats-grid reveal">
+            <div class="stat-card">
+                <div class="stat-number" data-target="4">4+</div>
+                <div class="stat-label">Years Fintech Exp.</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="3">3 Tier-1</div>
+                <div class="stat-label">Banking Clients</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="30">~30%</div>
+                <div class="stat-label">Throughput Boost</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" data-target="10">10+</div>
+                <div class="stat-label">Banking Modules Built</div>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <section id="about" class="reveal">
+            <h2 class="section-title">About Me</h2>
+            <div style="background: var(--bg-card); padding: 2.2rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08);">
+                <p style="color: var(--text-sub); font-size: 1.05rem; line-height: 1.8;">
+                    Results-driven Java Developer with <strong>4+ years of experience in Fintech</strong>, delivering enterprise-scale, high-performance applications across the full SDLC for 3 tier-1 banking clients (ICICI Bank, Kotak Mahindra Bank, Motilal Oswal). Proficient in Java 8+, Spring Boot, Kafka, RESTful API design, microservices architecture, multithreading, and Oracle SQL. Proven track record in low-latency system design, legacy modernization, CI/CD deployment, and Agile delivery within financial services environments.
+                </p>
+            </div>
+        </section>
+
+        <!-- Personal Projects Section -->
+        <section id="projects" class="reveal" style="margin-top: 5rem;">
+            <h2 class="section-title">Featured Personal Projects</h2>
+            <div class="projects-grid">
+                
+                <!-- Project 1: KTSession Learning Platform -->
+                <div class="project-card">
+                    <div>
+                        <div class="badge-group">
+                            <span class="project-badge">Full-Stack EdTech Platform</span>
+                            <span class="project-badge status-badge"><i class="fa-solid fa-person-digging"></i> Under Construction</span>
+                        </div>
+                        <h3 class="project-title">KTSession — Learning Platform</h3>
+                        <p class="project-desc">
+                            Full-stack EdTech application with Java & Spring Boot microservices backend and Angular frontend. Features an in-browser Java IDE, Apache Kafka event-driven email notifications, mock interview booking, and interview resources.
+                        </p>
+                        <ul class="project-features">
+                            <li><strong>Java & Spring Boot Backend:</strong> Microservices REST APIs & Business Logic</li>
+                            <li><strong>Event-Driven Kafka:</strong> Asynchronous message streaming for OTP & Email alerts</li>
+                            <li><strong>KTS Playground:</strong> CodeMirror-powered Java code editor & execution engine</li>
+                            <li><strong>Mock Interview Booking:</strong> Slot management system preventing double-booking</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="tags" style="margin-bottom: 1.2rem;">
+                            <span class="tag">Java</span>
+                            <span class="tag">Spring Boot</span>
+                            <span class="tag">Apache Kafka</span>
+                            <span class="tag">Angular</span>
+                            <span class="tag">RxJS</span>
+                            <span class="tag">JWT Auth</span>
+                        </div>
+                        <a href="https://kt-session.vercel.app/" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Preview Live App (In Progress)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2: Code Simulator -->
+                <div class="project-card">
+                    <div>
+                        <div class="badge-group">
+                            <span class="project-badge">Interactive Web Tool</span>
+                        </div>
+                        <h3 class="project-title">Code Simulator</h3>
+                        <p class="project-desc">
+                            Interactive web application that simulates line-by-line code execution to visualize control flow, variables, and execution logic — engineered to strengthen algorithmic problem-solving skills.
+                        </p>
+                        <ul class="project-features">
+                            <li>Line-by-line step visualizer for execution flows</li>
+                            <li>Real-time state and memory inspection</li>
+                            <li>Responsive UI built with Bootstrap</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="tags" style="margin-bottom: 1.2rem;">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">Bootstrap</span>
+                        </div>
+                        <a href="https://splendid-dango-69a4a2.netlify.app/" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Launch Live Simulator
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="skills" class="reveal" style="margin-top: 5rem;">
+            <h2 class="section-title">Technical Expertise</h2>
+            <div class="skills-grid">
+                
+                <div class="skill-card">
+                    <div class="skill-info">
+                        <span>Core Java & Concurrency</span>
+                        <span style="color: var(--accent-blue);">95%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="95%"></div></div>
+                    <div class="tags">
+                        <span class="tag">Java 8+/17+</span>
+                        <span class="tag">Multithreading</span>
+                        <span class="tag">Collections</span>
+                        <span class="tag">OOP</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-info">
+                        <span>Spring Boot & Microservices</span>
+                        <span style="color: var(--accent-purple);">90%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="90%"></div></div>
+                    <div class="tags">
+                        <span class="tag">Spring Boot</span>
+                        <span class="tag">Spring Security</span>
+                        <span class="tag">Apache Kafka</span>
+                        <span class="tag">REST APIs</span>
+                        <span class="tag">Hibernate</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-info">
+                        <span>Databases & Performance</span>
+                        <span style="color: var(--accent-emerald);">88%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="88%"></div></div>
+                    <div class="tags">
+                        <span class="tag">Oracle SQL</span>
+                        <span class="tag">PL/SQL</span>
+                        <span class="tag">Optimization</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-info">
+                        <span>Cloud & Infrastructure</span>
+                        <span style="color: var(--accent-blue);">82%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="82%"></div></div>
+                    <div class="tags">
+                        <span class="tag">AWS</span>
+                        <span class="tag">OpenShift</span>
+                        <span class="tag">CI/CD</span>
+                        <span class="tag">WebLogic</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-info">
+                        <span>AI API Integration</span>
+                        <span style="color: var(--accent-purple);">85%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
+                    <div class="tags">
+                        <span class="tag">OpenAI</span>
+                        <span class="tag">Anthropic</span>
+                        <span class="tag">Gemini API</span>
+                        <span class="tag">Prompts</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-info">
+                        <span>Frontend Frameworks</span>
+                        <span style="color: var(--accent-emerald);">78%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" data-width="78%"></div></div>
+                    <div class="tags">
+                        <span class="tag">Angular</span>
+                        <span class="tag">React</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">HTML/CSS</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="reveal" style="margin-top: 5rem;">
+            <h2 class="section-title">Work Experience</h2>
+            <div class="timeline">
+                
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="item-header">
+                            <div>
+                                <div class="item-title">Product Engineer</div>
+                                <div class="item-subtitle">Intellect Design Arena Ltd.</div>
+                            </div>
+                            <div class="item-date">Aug 2022 – Present</div>
+                        </div>
+                        <ul class="bullets">
+                            <li><strong>ICICI Bank (CustodyEdge):</strong> Designed & delivered 10+ enterprise-grade deal processing modules and corporate action workflows using eMACH.ai architecture.</li>
+                            <li><strong>Security Standards:</strong> Architected Spring Security-based transaction authorization framework, achieving 100% compliance with ICICI standards.</li>
+                            <li><strong>Performance Throughput:</strong> Built multithreaded concurrent processing pipelines, boosting financial data processing throughput by <strong>~30%</strong>.</li>
+                            <li><strong>Legacy Modernization:</strong> Led full migration of a ProC legacy backend to Spring Boot microservices, reducing deployment cycles by <strong>~40%</strong>.</li>
+                            <li><strong>Kotak Mahindra Bank & Motilal Oswal:</strong> Delivered 5+ client-specific feature enhancements on AWS and optimized PL/SQL batch procedures, cutting batch times by <strong>~20%</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Internship & Training Section -->
+        <section id="training" class="reveal" style="margin-top: 5rem;">
+            <h2 class="section-title">Internship & Specialized Training</h2>
+            <div class="timeline">
+                
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="item-header">
+                            <div>
+                                <div class="item-title">Summer Internship — Advanced Java</div>
+                                <div class="item-subtitle">Softpro India Computer Technology Pvt. Ltd.</div>
+                            </div>
+                            <div class="item-date">2020</div>
+                        </div>
+                        <p style="color: var(--text-sub); font-size: 0.95rem;">
+                            Hands-on enterprise development experience covering Core Java, JSP, Servlets, HTML, CSS, and Oracle SQL — building foundational core skills in multi-tier Web Applications.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="item-header">
+                            <div>
+                                <div class="item-title">Python with Data Science — TEQIP-III</div>
+                                <div class="item-subtitle">Future Skill Technology / Softpro India</div>
+                            </div>
+                            <div class="item-date">2021</div>
+                        </div>
+                        <p style="color: var(--text-sub); font-size: 0.95rem;">
+                            Specialized technical training in Python, Pandas, NumPy, and Matplotlib — building algorithmic thinking, data analysis, and analytical problem-solving capabilities.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="reveal" style="margin-top: 5rem;">
+            <h2 class="section-title">Education & Academic Background</h2>
+            <div class="timeline">
+                
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="item-header">
+                            <div>
+                                <div class="item-title">Bachelor of Engineering (B.E.) — Computer Science</div>
+                                <div class="item-subtitle">Institute of Engineering and Technology, Agra, Uttar Pradesh</div>
+                            </div>
+                            <div class="item-date">2018 – 2022</div>
+                        </div>
+                        <p style="color: var(--accent-emerald); font-weight: 600; font-family: 'Fira Code', monospace;">Grade: 7.0 CGPA</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="item-header">
+                            <div>
+                                <div class="item-title">Intermediate (12th Grade)</div>
+                                <div class="item-subtitle">Mahendra Neelam Janta Inter College, Tirwa, Kannauj, UP</div>
+                            </div>
+                            <div class="item-date">2016</div>
+                        </div>
+                        <p style="color: var(--accent-emerald); font-weight: 600; font-family: 'Fira Code', monospace;">Score: 88%</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-card">
+                        <div class="item-header">
+                            <div>
+                                <div class="item-title">High School (10th Grade)</div>
+                                <div class="item-subtitle">Gautam Buddha Inter College, Tirwa, Kannauj, UP</div>
+                            </div>
+                            <div class="item-date">2014</div>
+                        </div>
+                        <p style="color: var(--accent-emerald); font-weight: 600; font-family: 'Fira Code', monospace;">Score: 78%</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="reveal" style="margin-top: 5rem;">
+            <h2 class="section-title">Awards & Impact</h2>
+            <div class="awards-grid">
+                
+                <div class="award-card">
+                    <i class="fa-solid fa-award award-icon"></i>
+                    <h3 style="margin-bottom: 0.5rem;">Spot Recognition Award</h3>
+                    <p style="color: var(--text-sub); font-size: 0.9rem;">Designed and delivered an independently recognized Spring Security framework for ICICI Bank in production.</p>
+                </div>
+
+                <div class="award-card">
+                    <i class="fa-solid fa-trophy award-icon"></i>
+                    <h3 style="margin-bottom: 0.5rem;">Best Project Management</h3>
+                    <p style="color: var(--text-sub); font-size: 0.9rem;">Recognized for exceptional leadership and delivery during the 72-Hour Design Athon at Intellect Design Arena.</p>
+                </div>
+
+                <div class="award-card">
+                    <i class="fa-solid fa-star award-icon"></i>
+                    <h3 style="margin-bottom: 0.5rem;">Outstanding Performance</h3>
+                    <p style="color: var(--text-sub); font-size: 0.9rem;">Commended for streamlining high-volume deal and corporate action workflows for ICICI Bank.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="reveal" style="margin-top: 5rem; text-align: center;">
+            <h2 class="section-title">Let's Connect</h2>
+            <p style="color: var(--text-sub); max-width: 500px; margin: 0 auto 2rem;">I am open to pan-India opportunities in senior Java, Microservices, and Fintech engineering roles.</p>
+            <div class="cta-buttons">
+                <a href="mailto:devarshigupta457@gmail.com" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Email</a>
+                <a href="https://linkedin.com/in/devarshi-gupta-078152184" target="_blank" class="btn btn-secondary"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="socials">
+            <a href="mailto:devarshigupta457@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://linkedin.com/in/devarshi-gupta-078152184" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="tel:+919118503457"><i class="fa-solid fa-phone"></i></a>
+        </div>
+        <p>© 2026 Devarshi Gupta. Built with performance and precision.</p>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Custom Glowing Mouse Follower
+        const cursorGlow = document.getElementById('cursorGlow');
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+
+        // Hero Background Particle Canvas Effect
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.6;
+                this.speedY = (Math.random() - 0.5) * 0.6;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(56, 189, 248, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 50; i++) particles.push(new Particle());
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Scroll Reveal & Skill Progress Animation
+        window.addEventListener('scroll', revealSections);
+
+        function revealSections() {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 120;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                    if (reveals[i].id === 'skills') {
+                        animateSkills();
+                    }
+                }
+            }
+        }
+
+        function animateSkills() {
+            const progressFills = document.querySelectorAll('.progress-fill');
+            progressFills.forEach(fill => {
+                const targetWidth = fill.getAttribute('data-width');
+                fill.style.width = targetWidth;
+            });
+        }
+
+        revealSections();
+    </script>
+</body>
+</html>
